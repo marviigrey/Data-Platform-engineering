@@ -21,6 +21,7 @@ resource "aws_subnet" "finstream-private-subnet" {
     vpc_id = aws_vpc.finstream-data-vpc.id
     for_each = var.private-sub-cidr
     cidr_block = each.value
+    availability_zone = each.value == "10.100.10.0/24" ? "us-west-2a" : "us-west-2b"
     tags = {
       Name = "finstream-private-sub-${each.value}"
     }

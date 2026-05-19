@@ -82,6 +82,20 @@ resource "aws_kms_key" "finstream" {
           "kms:DescribeKey"
         ],
         Resource = "*"
+      },
+      {
+        Sid    = "Allow use of the key for MWAA"
+        Effect = "Allow"
+        Principal = {
+          Service = "airflow.amazonaws.com"
+        },
+        Action = [
+          "kms:GenerateDataKey*",
+          "kms:Decrypt",
+          "kms:DescribeKey",
+          "kms:CreateGrant"
+        ],
+        Resource = "*"
       }
     ]
   })

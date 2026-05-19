@@ -596,7 +596,6 @@ with DAG(
 ---
 
 ### Day 13–14 (Apr 15–16): Databricks on AWS (Free Trial)
-
 **Why this matters:** Databricks is explicitly called out in the JD multiple times.
 
 **What you'll do:**

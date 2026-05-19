@@ -20,6 +20,18 @@ resource "aws_vpc_security_group_egress_rule" "outbound-from-data-lake-to-eks" {
   referenced_security_group_id = aws_security_group.sg-eks-workers.id
 }
 
+resource "aws_vpc_security_group_egress_rule" "data-lake-all-outbound" {
+  security_group_id = aws_security_group.sg-data-lake.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+}
+
+resource "aws_vpc_security_group_ingress_rule" "data-lake-self" {
+  security_group_id            = aws_security_group.sg-data-lake.id
+  referenced_security_group_id = aws_security_group.sg-data-lake.id
+  ip_protocol                  = "-1"
+}
+
 resource "aws_security_group" "sg-eks-workers" {
   name   = "finstream-eks-workers"
   vpc_id = aws_vpc.finstream-data-vpc.id

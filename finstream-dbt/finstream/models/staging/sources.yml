@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    database: awsdatacatalog
+    schema: finstream_db
+    tables:
+      - name: transactions

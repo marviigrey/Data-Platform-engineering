@@ -86,7 +86,7 @@ resource "aws_iam_policy" "glue-etl-policy" {
   },
   {
     Effect   = "Allow"
-    Action   = ["glue:GetDatabase", "glue:GetTable", "glue:CreateTable", "glue:UpdateTable", "glue:BatchCreatePartition", "glue:GetPartition"]
+    Action   = ["glue:GetDatabase", "glue:GetTable", "glue:CreateTable", "glue:UpdateTable", "glue:BatchCreatePartition", "glue:GetPartition", "glue:BatchGetPartition"]
     Resource = "*"
   }
 ]
@@ -188,7 +188,7 @@ resource "aws_iam_role" "eks-app" {
     Version = "2012-10-17"
     Statement = [{
       Effect    = "Allow"
-      Principal = { Service = "eks.amazonaws.com" }
+      Principal = { Service = "ec2.amazonaws.com" }
       Action    = "sts:AssumeRole"
     }]
   })
@@ -209,5 +209,14 @@ resource "aws_iam_role_policy_attachment" "eks-worker-node-c" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
-
-
+resource "aws_iam_role" "eks-cluster" {
+  name = "finstream-eks-cluster"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{ Effect = "Allow", Principal = { Service = "eks.amazonaws.com" }, Action = "sts:AssumeRole" }]
+  })
+}
+resource "aws_iam_role_policy_attachment" "eks-cluster-policy" {
+  role       = aws_iam_role.eks-cluster.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
+}

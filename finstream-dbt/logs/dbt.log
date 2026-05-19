@@ -1,0 +1,31 @@
+[0m15:11:16.457360 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x104248ad0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1053d7d90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1053d7c50>]}
+
+
+============================== 15:11:16.491810 | c0f1ba42-adb9-478b-a311-040a672f40b4 ==============================
+[0m15:11:16.491810 [info ] [MainThread]: Running with dbt=1.11.8
+[0m15:11:16.493006 [debug] [MainThread]: running dbt with arguments {'quiet': 'False', 'version_check': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt init finstream', 'send_anonymous_usage_stats': 'True', 'log_path': 'logs', 'target_path': 'None', 'empty': 'None', 'log_format': 'default', 'no_print': 'None', 'warn_error': 'None', 'use_colors': 'True', 'write_json': 'True', 'profiles_dir': '/Users/gelato/.dbt', 'cache_selected_only': 'False', 'printer_width': '80', 'debug': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'use_experimental_parser': 'False', 'fail_fast': 'False', 'introspect': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'static_parser': 'True'}
+[0m15:11:16.547103 [info ] [MainThread]: Creating dbt configuration folder at /Users/gelato/.dbt
+[0m15:11:16.551687 [debug] [MainThread]: Starter project path: /Users/gelato/myapps/Data-Platform-engineering/finstream-dbt/venv/lib/python3.13/site-packages/dbt/include/starter_project
+[0m15:11:16.573555 [info ] [MainThread]: 
+Your new dbt project "finstream" was created!
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m15:11:16.574082 [info ] [MainThread]: Setting up your profile.
+[0m15:14:07.675929 [info ] [MainThread]: Profile finstream written to /Users/gelato/.dbt/profiles.yml using target's profile_template.yml and your supplied values. Run 'dbt debug' to validate the connection.
+[0m15:14:07.682088 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 171.33713, "process_in_blocks": "0", "process_kernel_time": 0.72898, "process_mem_max_rss": "126578688", "process_out_blocks": "0", "process_user_time": 2.814136}
+[0m15:14:07.683144 [debug] [MainThread]: Command `dbt init` succeeded at 15:14:07.682968 after 171.34 seconds
+[0m15:14:07.683882 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x106538b00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x105321010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1054697b0>]}
+[0m15:14:07.684567 [debug] [MainThread]: Flushing usage events
+[0m15:14:09.948414 [debug] [MainThread]: An error was encountered while trying to flush usage events
